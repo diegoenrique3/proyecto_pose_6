@@ -1,0 +1,19 @@
+<launch>
+  <!-- Inicializa el driver de Kinova -->
+  <include file="$(find kinova_bringup)/launch/kinova_robot.launch"/>
+
+  <!-- Incluir rosbridge_websocket -->
+  <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch">
+    <!-- Fijando dirección y puerto -->
+    <arg name="address" value="0.0.0.0"/>
+    <arg name="port" value="9090"/>
+  </include>
+
+  <!-- Nodo principal que envía poses al robot -->
+  <node name="pose_client" pkg="proyecto_pose" type="pose_client" output="screen"/>
+
+  <!-- Nodo que recibe la comunicación de la laptop 1 -->
+  <node name="comandos_node" pkg="proyecto_pose" type="comandos_node" output="screen"/>
+
+</launch>
+
